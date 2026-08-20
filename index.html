@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BLACK COFFEE — Кофейня</title>
+
+    <style>
+        /* =========================
+           ОСНОВНЫЕ НАСТРОЙКИ
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0d0b0a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 0 7%;
+
+            background: rgba(13, 11, 10, 0.88);
+            backdrop-filter: blur(15px);
+
+            z-index: 9999;
+
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: white;
+        }
+
+        .logo span {
+            color: #c98752;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #ffffff;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #c98752;
+        }
+
+        .header-button {
+            padding: 11px 20px;
+            background: #c98752;
+            color: white;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .header-button:hover {
+            background: #a9683e;
+        }
+
+        .menu-button {
+            display: none;
+
+            border: none;
+            background: transparent;
+
+            color: white;
+            font-size: 30px;
+
+            cursor: pointer;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+
+            padding: 120px 7% 80px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(13,11,10,0.96) 0%,
+                    rgba(13,11,10,0.75) 45%,
+                    rgba(13,11,10,0.25) 100%
+                ),
+                url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2000&q=85");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            animation: heroAppear 1s ease;
+        }
+
+        @keyframes heroAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .small-title {
+            color: #c98752;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 7vw, 90px);
+            line-height: 1;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: #dddddd;
+            font-size: 19px;
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+
+            padding: 15px 30px;
+
+            background: #c98752;
+            color: white;
+
+            border-radius: 7px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #a9683e;
+            transform: translateY(-3px);
+        }
+
+        .button-outline {
+            display: inline-block;
+
+            padding: 14px 30px;
+
+            border: 1px solid #c98752;
+            color: #ffffff;
+
+            border-radius: 7px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .button-outline:hover {
+            background: #c98752;
+        }
+
+        /* =========================
+           СЕКЦИИ
+        ========================= */
+
+        section {
+            padding: 100px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title span {
+            color: #c98752;
+
+            text-transform: uppercase;
+            letter-spacing: 4px;
+
+            font-size: 13px;
+        }
+
+        .section-title h2 {
+            margin-top: 10px;
+
+            font-size: clamp(34px, 5vw, 50px);
+        }
+
+        .section-title p {
+            max-width: 600px;
+            margin: 15px auto 0;
+
+            color: #999;
+        }
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 70px;
+
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            height: 550px;
+
+            object-fit: cover;
+
+            border-radius: 15px;
+        }
+
+        .about-badge {
+            position: absolute;
+
+            bottom: 25px;
+            right: -20px;
+
+            background: #c98752;
+
+            padding: 25px;
+
+            border-radius: 10px;
+
+            font-weight: bold;
+        }
+
+        .about-text h2 {
+            font-size: 42px;
+
+            line-height: 1.15;
+
+            margin-bottom: 25px;
+        }
+
+        .about-text p {
+            color: #aaa;
+
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           СТАТИСТИКА
+        ========================= */
+
+        .stats {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 20px;
+
+            margin-top: 50px;
+        }
+
+        .stat {
+            text-align: center;
+
+            padding: 25px;
+
+            background: #171311;
+
+            border-radius: 10px;
+        }
+
+        .stat h3 {
+            color: #c98752;
+
+            font-size: 35px;
+        }
+
+        .stat p {
+            color: #999;
+        }
+
+        /* =========================
+           MENU
+        ========================= */
+
+        .menu-section {
+            background: #15110f;
+        }
+
+        .menu-filter {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            margin-bottom: 40px;
+
+            flex-wrap: wrap;
+        }
+
+        .filter-button {
+            border: 1px solid #3b3028;
+
+            background: transparent;
+
+            color: #aaa;
+
+            padding: 10px 20px;
+
+            border-radius: 30px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .filter-button:hover,
+        .filter-button.active {
+            background: #c98752;
+
+            border-color: #c98752;
+
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .card {
+            background: #211b17;
+
+            border-radius: 13px;
+
+            overflow: hidden;
+
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,0.35);
+        }
+
+        .card-image {
+            position: relative;
+        }
+
+        .card-image img {
+            height: 240px;
+
+            object-fit: cover;
+        }
+
+        .popular {
+            position: absolute;
+
+            top: 15px;
+            left: 15px;
+
+            background: #c98752;
+
+            padding: 6px 12px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            font-size: 23px;
+
+            margin-bottom: 8px;
+        }
+
+        .card-content p {
+            color: #999;
+
+            font-size: 15px;
+
+            margin-bottom: 18px;
+        }
+
+        .card-bottom {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+        .price {
+            color: #c98752;
+
+            font-size: 21px;
+
+            font-weight: bold;
+        }
+
+        .order-small {
+            padding: 9px 15px;
+
+            background: #30251f;
+
+            color: white;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            border: none;
+        }
+
+        .order-small:hover {
+            background: #c98752;
+        }
+
+        /* =========================
+           FEATURES
+        ========================= */
+
+        .features {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .feature {
+            padding: 40px 30px;
+
+            text-align: center;
+
+            background: #15110f;
+
+            border-radius: 13px;
+
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-6px);
+        }
+
+        .feature-icon {
+            font-size: 45px;
+
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            font-size: 22px;
+
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #999;
+        }
+
+        /* =========================
+           GALLERY
+        ========================= */
+
+        .gallery {
+            display: grid;
+
+            grid-template-columns: 2fr 1fr 1fr;
+
+            grid-template-rows: 250px 250px;
+
+            gap: 15px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+
+            border-radius: 12px;
+        }
+
+        .gallery-item:first-child {
+            grid-row: span 2;
+        }
+
+        .gallery-item img {
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.07);
+        }
+
+        /* =========================
+           REVIEWS
+        ========================= */
+
+        .reviews-section {
+            background: #15110f;
+        }
+
+        .reviews {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .review {
+            padding: 30px;
+
+            background: #211b17;
+
+            border-radius: 13px;
+        }
+
+        .stars {
+            color: #f1a15a;
+
+            font-size: 20px;
+
+            margin-bottom: 15px;
+        }
+
+        .review p {
+            color: #bbb;
+
+            margin-bottom: 20px;
+        }
+
+        .review-user {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #c98752;
+
+            border-radius: 50%;
+
+            font-weight: bold;
+        }
+
+        /* =========================
+           CTA
+        ========================= */
+
+        .cta {
+            margin: 0 7%;
+
+            padding: 80px 30px;
+
+            text-align: center;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    rgba(30,20,15,0.85),
+                    rgba(30,20,15,0.85)
+                ),
+                url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .cta h2 {
+            font-size: clamp(35px, 5vw, 55px);
+
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #ccc;
+
+            max-width: 600px;
+
+            margin: 0 auto 30px;
+        }
+
+        /* =========================
+           CONTACTS
+        ========================= */
+
+        .contact {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 60px;
+
+            align-items: center;
+        }
+
+        .contact-info h2 {
+            font-size: 45px;
+
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            margin-bottom: 22px;
+
+            color: #aaa;
+        }
+
+        .contact-item strong {
+            color: #c98752;
+        }
+
+        .map {
+            min-height: 400px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    rgba(30,25,22,0.8),
+                    rgba(30,25,22,0.8)
+                ),
+                url("https://images.unsplash.com/photo-1524666041070-9a8761e6c6e1?auto=format&fit=crop&w=1200&q=80");
+
+            background-size: cover;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+        }
+
+        .map-box {
+            padding: 30px;
+
+            background: rgba(0,0,0,0.65);
+
+            border-radius: 12px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            padding: 50px 7% 25px;
+
+            background: #080706;
+        }
+
+        .footer-top {
+            display: grid;
+
+            grid-template-columns: 2fr 1fr 1fr;
+
+            gap: 40px;
+
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 25px;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+        }
+
+        .footer-logo span {
+            color: #c98752;
+        }
+
+        footer p,
+        footer a {
+            color: #777;
+        }
+
+        footer a {
+            display: block;
+
+            margin-bottom: 8px;
+        }
+
+        footer a:hover {
+            color: #c98752;
+        }
+
+        .copyright {
+            padding-top: 25px;
+
+            border-top: 1px solid #222;
+
+            text-align: center;
+
+            color: #555;
+        }
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .modal {
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(0,0,0,0.75);
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            z-index: 20000;
+
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 500px;
+
+            background: #211b17;
+
+            padding: 35px;
+
+            border-radius: 15px;
+
+            position: relative;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+        }
+
+        .close {
+            position: absolute;
+
+            top: 15px;
+            right: 20px;
+
+            border: none;
+
+            background: none;
+
+            color: white;
+
+            font-size: 30px;
+
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #aaa;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+
+            padding: 13px;
+
+            background: #302721;
+
+            color: white;
+
+            border: 1px solid #44362d;
+
+            border-radius: 7px;
+
+            outline: none;
+        }
+
+        .form-group textarea {
+            height: 100px;
+
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #c98752;
+        }
+
+        /* =========================
+           АНИМАЦИЯ
+        ========================= */
+
+        .reveal {
+            opacity: 0;
+
+            transform: translateY(30px);
+
+            transition:
+                opacity 0.7s ease,
+                transform 0.7s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+        /* =========================
+           МОБИЛЬНАЯ ВЕРСИЯ
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            header {
+                height: 70px;
+
+                padding: 0 5%;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+
+                top: 70px;
+                right: 5%;
+
+                width: 240px;
+
+                display: none;
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                gap: 0;
+
+                padding: 10px;
+
+                background: #211b17;
+
+                border-radius: 12px;
+
+                box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav a {
+                padding: 15px;
+
+                border-bottom: 1px solid #382e27;
+            }
+
+            .header-button {
+                text-align: center;
+
+                margin: 5px;
+            }
+
+            .about,
+            .contact {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-grid,
+            .features,
+            .reviews {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            section {
+                padding: 75px 5%;
+            }
+
+            .hero {
+                padding: 110px 5% 70px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .buttons {
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+            .button,
+            .button-outline {
+                text-align: center;
+            }
+
+            .about-image img {
+                height: 350px;
+            }
+
+            .about-badge {
+                right: 10px;
+            }
+
+            .menu-grid,
+            .features,
+            .reviews,
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr 1fr;
+
+                grid-template-rows: 220px 220px 220px;
+            }
+
+            .gallery-item:first-child {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .contact-info h2 {
+                font-size: 35px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+
+            .cta {
+                margin: 0 5%;
+            }
+
+            .modal-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+    <a href="#" class="logo">
+        BLACK <span>COFFEE</span>
+    </a>
+
+    <nav id="nav">
+
+        <a href="#about">О нас</a>
+
+        <a href="#menu">Меню</a>
+
+        <a href="#features">Почему мы</a>
+
+        <a href="#reviews">Отзывы</a>
+
+        <a href="#contact">Контакты</a>
+
+        <a href="#" class="header-button" id="headerOrder">
+            Заказать
+        </a>
+
+    </nav>
+
+    <button
+        class="menu-button"
+        id="menuButton"
+        aria-label="Открыть меню"
+    >
+        ☰
+    </button>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="small-title">
+            Кофейня в центре города
+        </div>
+
+        <h1>
+            Хороший кофе.
+            Хорошее настроение.
+        </h1>
+
+        <p>
+            Авторский кофе, свежие десерты и уютная атмосфера.
+            Место, где можно встретиться с друзьями,
+            поработать или просто насладиться чашкой хорошего кофе.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#menu" class="button">
+                Смотреть меню
+            </a>
+
+            <a href="#contact" class="button-outline">
+                Где мы находимся
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section id="about">
+
+    <div class="container">
+
+        <div class="about reveal">
+
+            <div class="about-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=85"
+                    alt="Интерьер BLACK COFFEE"
+                >
+
+                <div class="about-badge">
+                    ☕ Работаем с 2018 года
+                </div>
+
+            </div>
+
+
+            <div class="about-text">
+
+                <div class="small-title">
+                    О нашей кофейне
+                </div>
+
+                <h2>
+                    Место, куда хочется возвращаться
+                </h2>
+
+                <p>
+                    BLACK COFFEE — небольшая уютная кофейня
+                    для людей, которые ценят качественный кофе,
+                    вкусную еду и приятную атмосферу.
+                </p>
+
+                <p>
+                    Мы тщательно выбираем зёрна, готовим каждый
+                    напиток с вниманием к деталям и каждый день
+                    предлагаем свежие десерты.
+                </p>
+
+                <a href="#contact" class="button">
+                    Посетить нас
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="stats reveal">
+
+            <div class="stat">
+                <h3>8+</h3>
+                <p>лет работы</p>
+            </div>
+
+            <div class="stat">
+                <h3>20K+</h3>
+                <p>довольных гостей</p>
+            </div>
+
+            <div class="stat">
+                <h3>15</h3>
+                <p>видов кофе</p>
+            </div>
+
+            <div class="stat">
+                <h3>4.9</h3>
+                <p>рейтинг гостей</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     MENU
+========================= -->
+
+<section class="menu-section" id="menu">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <span>Наше меню</span>
+
+            <h2>
+                Выбери свой любимый вкус
+            </h2>
+
+            <p>
+                Мы готовим напитки из свежих зёрен
+                и используем качественные продукты.
+            </p>
+
+        </div>
+
+
+        <div class="menu-filter">
+
+            <button class="filter-button active" data-filter="all">
+                Все
+            </button>
+
+            <button class="filter-button" data-filter="coffee">
+                Кофе
+            </button>
+
+            <button class="filter-button" data-filter="dessert">
+                Десерты
+            </button>
+
+            <button class="filter-button" data-filter="cold">
+                Холодные
+            </button>
+
+        </div>
+
+
+        <div class="menu-grid">
+
+
+            <div class="card reveal" data-category="coffee">
+
+                <div class="card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85"
+                        alt="Капучино"
+                    >
+
+                    <div class="popular">
+                        ПОПУЛЯРНОЕ
+                    </div>
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>
+                        Капучино
+                    </h3>
+
+                    <p>
+                        Эспрессо, молоко и нежная молочная пенка.
+                    </p>
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+                            85 грн
+                        </div>
+
+                        <button
+                            class="order-small"
+                            data-product="Капучино"
+                        >
+                            Заказать
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card reveal" data-category="coffee">
+
+                <div class="card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85"
+                        alt="Латте"
+                    >
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>
+                        Латте
+                    </h3>
+
+                    <p>
+                        Мягкий кофейный вкус с большим количеством молока.
+                    </p>
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+                            90 грн
+                        </div>
+
+                        <button
+                            class="order-small"
+                            data-product="Латте"
+                        >
+                            Заказать
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card reveal" data-category="coffee">
+
+                <div class="card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85"
+                        alt="Американо"
+                    >
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>
+                        Американо
+                    </h3>
+
+                    <p>
+                        Классический эспрессо с горячей водой.
+                    </p>
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+                            65 грн
+                        </div>
+
+                        <button
+                            class="order-small"
+                            data-product="Американо"
+                        >
+                            Заказать
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card reveal" data-category="dessert">
+
+                <div class="card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85"
+                        alt="Чизкейк"
+                    >
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>
+                        Чизкейк
+                    </h3>
+
+                    <p>
+                        Нежный домашний десерт с кремовой текстурой.
+                    </p>
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+                            120 грн
+                        </div>
+
+                        <button
+                            class="order-small"
+                            data-product="Чизкейк"
+                        >
+                            Заказать
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card reveal" data-category="dessert">
+
+                <div class="card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=900&q=85"
+                        alt="Шоколадный десерт"
+                    >
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>
+                        Шоколадный десерт
+                    </h3>
+
+                    <p>
+                        Насыщенный шоколадный десерт с кремом.
+                    </p>
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+                            110 грн
+                        </div>
+
+                        <button
+                            class="order-small"
+                            data-product="Шоколадный десерт"
+                        >
+                            Заказать
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card reveal" data-category="cold">
+
+                <div class="card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85"
+                        alt="Айс-латте"
+                    >
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>
+                        Айс-латте
+                    </h3>
+
+                    <p>
+                        Холодный кофе с молоком и льдом.
+                    </p>
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+                            105 грн
+                        </div>
+
+                        <button
+                            class="order-small"
+                            data-product="Айс-латте"
+                        >
+                            Заказать
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FEATURES
+========================= -->
+
+<section id="features">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <span>Почему мы</span>
+
+            <h2>
+                Больше, чем просто кофе
+            </h2>
+
+        </div>
+
+
+        <div class="features">
+
+
+            <div class="feature reveal">
+
+                <div class="feature-icon">
+                    ☕
+                </div>
+
+                <h3>
+                    Свежий кофе
+                </h3>
+
+                <p>
+                    Используем качественные зёрна
+                    свежей обжарки.
+                </p>
+
+            </div>
+
+
+            <div class="feature reveal">
+
+                <div class="feature-icon">
+                    🍰
+                </div>
+
+                <h3>
+                    Домашние десерты
+                </h3>
+
+                <p>
+                    Каждый день готовим свежие
+                    десерты и выпечку.
+                </p>
+
+            </div>
+
+
+            <div class="feature reveal">
+
+                <div class="feature-icon">
+                    📶
+                </div>
+
+                <h3>
+                    Бесплатный Wi-Fi
+                </h3>
+
+                <p>
+                    Можно спокойно работать,
+                    учиться или встречаться.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     GALLERY
+========================= -->
+
+<section>
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <span>Атмосфера</span>
+
+            <h2>
+                Загляни внутрь
+            </h2>
+
+        </div>
+
+
+        <div class="gallery reveal">
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85"
+                    alt="Кофейня"
+                >
+
+            </div>
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1511081692775-05d0f180a065?auto=format&fit=crop&w=800&q=85"
+                    alt="Кофе"
+                >
+
+            </div>
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=800&q=85"
+                    alt="Кофейня"
+                >
+
+            </div>
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=85"
+                    alt="Кофе"
+                >
+
+            </div>
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=85"
+                    alt="Интерьер"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     REVIEWS
+========================= -->
+
+<section class="reviews-section" id="reviews">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <span>Отзывы</span>
+
+            <h2>
+                Нас любят наши гости
+            </h2>
+
+        </div>
+
+
+        <div class="reviews">
+
+
+            <div class="review reveal">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    «Очень приятное место. Кофе действительно
+                    отличный, а атмосфера просто супер.
+                    Обязательно приду ещё.»
+                </p>
+
+                <div class="review-user">
+
+                    <div class="avatar">
+                        А
+                    </div>
+
+                    <strong>
+                        Анна
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="review reveal">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    «Уютная атмосфера, хороший персонал
+                    и очень вкусные десерты.
+                    Теперь захожу сюда каждую неделю.»
+                </p>
+
+                <div class="review-user">
+
+                    <div class="avatar">
+                        М
+                    </div>
+
+                    <strong>
+                        Максим
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="review reveal">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    «Отличное место для работы.
+                    Быстрый Wi-Fi, хороший кофе
+                    и приятная музыка.»
+                </p>
+
+                <div class="review-user">
+
+                    <div class="avatar">
+                        О
+                    </div>
+
+                    <strong>
+                        Олег
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CTA
+========================= -->
+
+<section>
+
+    <div class="cta reveal">
+
+        <h2>
+            Хочешь кофе?
+        </h2>
+
+        <p>
+            Заходи сегодня. Мы уже готовим
+            твою любимую чашку.
+        </p>
+
+        <a href="#contact" class="button">
+            Найти кофейню
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CONTACTS
+========================= -->
+
+<section id="contact">
+
+    <div class="container">
+
+        <div class="contact">
+
+
+            <div class="contact-info reveal">
+
+                <div class="small-title">
+                    Контакты
+                </div>
+
+                <h2>
+                    Заходи в гости
+                </h2>
+
+
+                <div class="contact-item">
+
+                    <strong>
+                        📍 Адрес
+                    </strong>
+
+                    <br>
+
+                    ул. Центральная, 15,
+                    Киев
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <strong>
+                        🕐 Время работы
+                    </strong>
+
+                    <br>
+
+                    Пн–Вс: 08:00–22:00
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <strong>
+                        📞 Телефон
+                    </strong>
+
+                    <br>
+
+                    +380 99 123 45 67
+
+                </div>
+
+
+                <div class="buttons">
+
+                    <a
+                        href="tel:+380991234567"
+                        class="button"
+                    >
+                        Позвонить
+                    </a>
+
+                    <a
+                        href="https://t.me/"
+                        target="_blank"
+                        class="button-outline"
+                    >
+                        Telegram
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="map reveal">
+
+                <div class="map-box">
+
+                    <div style="font-size:45px;">
+                        📍
+                    </div>
+
+                    <h3>
+                        BLACK COFFEE
+                    </h3>
+
+                    <p>
+                        ул. Центральная, 15
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="footer-top">
+
+        <div>
+
+            <div class="footer-logo">
+                BLACK <span>COFFEE</span>
+            </div>
+
+            <p>
+                Хороший кофе.
+                Хорошее настроение.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Навигация
+            </h3>
+
+            <br>
+
+            <a href="#about">
+                О нас
+            </a>
+
+            <a href="#menu">
+                Меню
+            </a>
+
+            <a href="#reviews">
+                Отзывы
+            </a>
+
+            <a href="#contact">
+                Контакты
+            </a>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Контакты
+            </h3>
+
+            <br>
+
+            <p>
+                +380 99 123 45 67
+            </p>
+
+            <p>
+                info@blackcoffee.ua
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 BLACK COFFEE.
+        Все права защищены.
+
+    </div>
+
+</footer>
+
+
+<!-- =========================
+     MODAL ЗАКАЗА
+========================= -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <button
+            class="close"
+            id="closeModal"
+        >
+            ×
+        </button>
+
+        <h2>
+            Сделать заказ
+        </h2>
+
+        <form id="orderForm">
+
+            <div class="form-group">
+
+                <label>
+                    Ваше имя
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Введите имя"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Телефон
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="+380..."
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Что заказать?
+                </label>
+
+                <select id="product">
+
+                    <option>
+                        Капучино
+                    </option>
+
+                    <option>
+                        Латте
+                    </option>
+
+                    <option>
+                        Американо
+                    </option>
+
+                    <option>
+                        Чизкейк
+                    </option>
+
+                    <option>
+                        Шоколадный десерт
+                    </option>
+
+                    <option>
+                        Айс-латте
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Комментарий
+                </label>
+
+                <textarea
+                    id="comment"
+                    placeholder="Например: без сахара"
+                ></textarea>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="button"
+                style="border:none; width:100%; cursor:pointer;"
+            >
+                Отправить заказ
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+    /* =========================
+       МОБИЛЬНОЕ МЕНЮ
+    ========================= */
+
+    const menuButton =
+        document.getElementById("menuButton");
+
+    const nav =
+        document.getElementById("nav");
+
+
+    menuButton.addEventListener("click", function () {
+
+        nav.classList.toggle("active");
+
+        if (nav.classList.contains("active")) {
+
+            menuButton.textContent = "✕";
+
+        } else {
+
+            menuButton.textContent = "☰";
+
+        }
+
+    });
+
+
+    /* Закрытие меню после нажатия */
+
+    const navLinks =
+        nav.querySelectorAll("a");
+
+
+    navLinks.forEach(function(link) {
+
+        link.addEventListener("click", function() {
+
+            nav.classList.remove("active");
+
+            menuButton.textContent = "☰";
+
+        });
+
+    });
+
+
+    /* =========================
+       ФИЛЬТР МЕНЮ
+    ========================= */
+
+    const filterButtons =
+        document.querySelectorAll(".filter-button");
+
+    const cards =
+        document.querySelectorAll(".card");
+
+
+    filterButtons.forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            filterButtons.forEach(function(btn) {
+
+                btn.classList.remove("active");
+
+            });
+
+
+            button.classList.add("active");
+
+
+            const filter =
+                button.getAttribute("data-filter");
+
+
+            cards.forEach(function(card) {
+
+                const category =
+                    card.getAttribute("data-category");
+
+
+                if (
+                    filter === "all" ||
+                    category === filter
+                ) {
+
+                    card.style.display = "block";
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+        });
+
+    });
+
+
+    /* =========================
+       MODAL
+    ========================= */
+
+    const modal =
+        document.getElementById("modal");
+
+    const closeModal =
+        document.getElementById("closeModal");
+
+    const headerOrder =
+        document.getElementById("headerOrder");
+
+
+    function openModal(productName = "") {
+
+        modal.classList.add("active");
+
+
+        if (productName) {
+
+            document.getElementById("product").value =
+                productName;
+
+        }
+
+    }
+
+
+    function closeModalWindow() {
+
+        modal.classList.remove("active");
+
+    }
+
+
+    headerOrder.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        openModal();
+
+    });
+
+
+    closeModal.addEventListener("click", function() {
+
+        closeModalWindow();
+
+    });
+
+
+    /* Заказ из карточки товара */
+
+    const orderButtons =
+        document.querySelectorAll(".order-small");
+
+
+    orderButtons.forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            const product =
+                button.getAttribute("data-product");
+
+            openModal(product);
+
+        });
+
+    });
+
+
+    /* Закрытие при клике по фону */
+
+    modal.addEventListener("click", function(event) {
+
+        if (event.target === modal) {
+
+            closeModalWindow();
+
+        }
+
+    });
+
+
+    /* =========================
+       ФОРМА
+    ========================= */
+
+    const orderForm =
+        document.getElementById("orderForm");
+
+
+    orderForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+
+        const name =
+            document.getElementById("name").value;
+
+        const phone =
+            document.getElementById("phone").value;
+
+        const product =
+            document.getElementById("product").value;
+
+        alert(
+            "Спасибо, " +
+            name +
+            "!\n\n" +
+            "Ваш заказ: " +
+            product +
+            "\n" +
+            "Телефон: " +
+            phone +
+            "\n\n" +
+            "Мы свяжемся с вами."
+        );
+
+
+        orderForm.reset();
+
+        closeModalWindow();
+
+    });
+
+
+    /* =========================
+       АНИМАЦИЯ ПРИ ПРОКРУТКЕ
+    ========================= */
+
+    const revealElements =
+        document.querySelectorAll(".reveal");
+
+
+    const observer =
+        new IntersectionObserver(
+
+            function(entries) {
+
+                entries.forEach(function(entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("show");
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.12
+            }
+
+        );
+
+
+    revealElements.forEach(function(element) {
+
+        observer.observe(element);
+
+    });
+
+
+    /* =========================
+       ЗАКРЫТИЕ ESC
+    ========================= */
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+
+            closeModalWindow();
+
+            nav.classList.remove("active");
+
+            menuButton.textContent = "☰";
+
+        }
+
+    });
+
+
+    /* =========================
+       КНОПКА НАЗАД ВВЕРХ
+    ========================= */
+
+    window.addEventListener("scroll", function() {
+
+        const header =
+            document.querySelector("header");
+
+
+        if (window.scrollY > 50) {
+
+            header.style.background =
+                "rgba(8,7,6,0.96)";
+
+        } else {
+
+            header.style.background =
+                "rgba(13,11,10,0.88)";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
